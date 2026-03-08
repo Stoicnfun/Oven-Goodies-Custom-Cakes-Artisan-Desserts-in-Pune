@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,300;1,6..12,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 30% 97%;
+    --foreground: 25 20% 15%;
+
+    --card: 30 25% 95%;
+    --card-foreground: 25 20% 15%;
+
+    --popover: 30 30% 97%;
+    --popover-foreground: 25 20% 15%;
+
+    --primary: 25 55% 42%;
+    --primary-foreground: 40 40% 96%;
+
+    --secondary: 35 25% 90%;
+    --secondary-foreground: 25 20% 15%;
+
+    --muted: 30 18% 91%;
+    --muted-foreground: 25 12% 50%;
+
+    --accent: 15 60% 55%;
+    --accent-foreground: 40 40% 96%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 87%;
+    --input: 30 20% 87%;
+    --ring: 25 55% 42%;
+
+    --radius: 0.75rem;
+
+    /* Oven Goodies custom tokens */
+    --honey: 38 70% 55%;
+    --cocoa: 20 40% 25%;
+    --butter: 42 55% 82%;
+    --vanilla: 40 40% 96%;
+    --cinnamon: 15 60% 45%;
+    --caramel: 30 65% 48%;
+    --warmgray: 25 8% 55%;
+    --toffee: 28 50% 35%;
+    --cream: 38 50% 92%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 py-24 md:px-12 lg:px-24 lg:py-32;
+  }
+
+  .honey-line {
+    @apply w-16 h-0.5 bg-honey mx-auto;
+  }
+
+  .honey-line-left {
+    @apply w-16 h-0.5 bg-honey;
+  }
+
+  .bake-card {
+    @apply bg-vanilla backdrop-blur-sm border border-butter/50 rounded-2xl shadow-sm;
+  }
+
+  .hover-rise {
+    @apply transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-honey/20;
+  }
+
+  .img-frame {
+    @apply overflow-hidden rounded-2xl;
+  }
+
+  .img-frame img {
+    @apply transition-transform duration-700 hover:scale-110;
+  }
+
+  .scrolling-text {
+    animation: scroll-text 25s linear infinite;
+  }
+
+  /* Grain texture overlay */
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Glow effect for cards */
+  .glow-card {
+    position: relative;
+  }
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(var(--honey) / 0.3), transparent 50%, hsl(var(--caramel) / 0.2));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .glow-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Decorative blob */
+  .blob-shape {
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+  }
+}
+
+@layer utilities {
+  .gradient-warm {
+    background: linear-gradient(160deg, hsl(var(--cocoa)) 0%, hsl(var(--toffee)) 100%);
+  }
+
+  .gradient-honey {
+    background: linear-gradient(135deg, hsl(var(--honey)) 0%, hsl(var(--caramel)) 100%);
+  }
+
+  .gradient-butter {
+    background: linear-gradient(135deg, hsl(var(--butter)) 0%, hsl(var(--vanilla)) 100%);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--cocoa) / 0.1) 0%,
+      hsl(var(--cocoa) / 0.4) 30%,
+      hsl(var(--cocoa) / 0.75) 65%,
+      hsl(var(--cocoa) / 0.92) 100%
+    );
+  }
+
+  .overlay-warm {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--cocoa) / 0.2) 0%,
+      hsl(var(--cocoa) / 0.65) 60%,
+      hsl(var(--cocoa) / 0.85) 100%
+    );
+  }
+
+  .gradient-radial-honey {
+    background: radial-gradient(ellipse at 50% 50%, hsl(var(--honey) / 0.15) 0%, transparent 70%);
+  }
+
+  .gradient-mesh {
+    background:
+      radial-gradient(at 20% 30%, hsl(var(--honey) / 0.08) 0%, transparent 50%),
+      radial-gradient(at 80% 70%, hsl(var(--cinnamon) / 0.06) 0%, transparent 50%),
+      radial-gradient(at 50% 50%, hsl(var(--caramel) / 0.04) 0%, transparent 70%);
+  }
+
+  .bg-honey { background-color: hsl(var(--honey)); }
+  .bg-cocoa { background-color: hsl(var(--cocoa)); }
+  .bg-butter { background-color: hsl(var(--butter)); }
+  .bg-vanilla { background-color: hsl(var(--vanilla)); }
+  .bg-cinnamon { background-color: hsl(var(--cinnamon)); }
+  .bg-caramel { background-color: hsl(var(--caramel)); }
+  .bg-toffee { background-color: hsl(var(--toffee)); }
+  .bg-cream { background-color: hsl(var(--cream)); }
+
+  .text-honey { color: hsl(var(--honey)); }
+  .text-cocoa { color: hsl(var(--cocoa)); }
+  .text-butter { color: hsl(var(--butter)); }
+  .text-vanilla { color: hsl(var(--vanilla)); }
+  .text-cinnamon { color: hsl(var(--cinnamon)); }
+  .text-caramel { color: hsl(var(--caramel)); }
+  .text-warmgray { color: hsl(var(--warmgray)); }
+  .text-toffee { color: hsl(var(--toffee)); }
+
+  .border-butter { border-color: hsl(var(--butter)); }
+  .border-honey { border-color: hsl(var(--honey)); }
+}
+
+@keyframes scroll-text {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(3deg); }
+  66% { transform: translateY(-8px) rotate(-2deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-3deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(38 70% 55% / 0.2); }
+  50% { box-shadow: 0 0 40px hsl(38 70% 55% / 0.4); }
+}
+
+@keyframes draw-line {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
